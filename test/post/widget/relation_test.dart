@@ -85,7 +85,7 @@ void main() {
       );
     });
 
-    displayTest('names the artists of a cached parent', (tester) async {
+    displayTest('shows the artists of a cached parent', (tester) async {
       env.client.posts.postCache.set(
         samplePost(
           id: 20,
@@ -212,7 +212,7 @@ void main() {
   });
 
   group('PoolDisplay', () {
-    displayTest('names a cached pool and its size', (tester) async {
+    displayTest('shows a cached pool and its size', (tester) async {
       env.client.pools.poolCache.set(
         samplePool(id: 30, name: 'sample_pool', postIds: const [21, 22, 23]),
       );
@@ -226,13 +226,16 @@ void main() {
       expect(find.text('3 posts'), findsOneWidget);
     });
 
-    displayTest('falls back to the id while a pool resolves', (tester) async {
+    displayTest('shows a pool that cannot be loaded by its id with a warning', (
+      tester,
+    ) async {
       await show(
         tester,
         PoolDisplay(post: samplePost(id: 10, pools: const [30])),
       );
 
       expect(find.text('#30'), findsOneWidget);
+      expect(find.byIcon(Icons.warning_amber_outlined), findsOneWidget);
     });
 
     displayTest('shows nothing when a post has no pools', (tester) async {

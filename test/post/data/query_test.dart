@@ -39,7 +39,7 @@ void main() {
   List<int> recordedIds() =>
       loadFixtureList('posts.json').map((e) => e['id']! as int).toList();
 
-  test('posts asked for by id at once come in one request', () async {
+  test('posts requested by id at once load in one request', () async {
     final List<int> ids = recordedIds().take(3).toList();
     env.fake.requests.clear();
 
@@ -52,7 +52,7 @@ void main() {
     expect(env.fake.requests.map((e) => e.path), ['/posts.json']);
   });
 
-  test('a post already in the cache is not asked for', () async {
+  test('a post already in the cache is not requested', () async {
     final int id = recordedIds().first;
     env.client.posts.postCache.set(samplePost(id: id, preview: 'kept'));
     env.fake.requests.clear();
@@ -61,5 +61,25 @@ void main() {
 
     expect(post?.preview, 'kept');
     expect(env.fake.requests, isEmpty);
+  });
+
+  test('requests followed tags with a pool once', () async {
+    final List<String> tags = ['tag_1', 'pool:1'];
+    env.fake.requests.clear();
+
+    await env.client.posts.useByTags(tags: tags).fetch();
+    await env.client.posts.useByTags(tags: tags).fetch();
+
+    expect(env.fake.requests.map((e) => e.path), ['/posts.json']);
+  });
+
+  test('requests followed tags without their metatags', () async {
+    env.fake.requests.clear();
+
+    await env.client.posts
+        .useByTags(tags: ['tag_1', 'pool:1', 'two words'])
+        .fetch();
+
+    expect(env.fake.requests.single.query['tags'], '~tag_1');
   });
 }

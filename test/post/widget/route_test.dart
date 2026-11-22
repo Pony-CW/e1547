@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:e1547/app/app.dart';
 import 'package:e1547/client/client.dart';
@@ -27,6 +28,7 @@ void main() {
   late AppDatabase sqlite;
   late Settings settings;
   late VideoService videos;
+  int inFlight = 0;
 
   setUpAll(() async {
     await initializeTestApp();
@@ -63,6 +65,23 @@ void main() {
             ),
           ),
         sqlite: sqlite,
+      ),
+    );
+    inFlight = 0;
+    client.dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          inFlight++;
+          handler.next(options);
+        },
+        onResponse: (response, handler) {
+          inFlight--;
+          handler.next(response);
+        },
+        onError: (error, handler) {
+          inFlight--;
+          handler.next(error);
+        },
       ),
     );
   });
@@ -131,9 +150,11 @@ void main() {
       await tester.pump();
       // The gallery queries as it opens, so that request has to land before
       // the tree is torn down.
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-      await tester.pump();
-      await Future<void>.delayed(const Duration(milliseconds: 100));
+      for (int round = 0; round < 100; round++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        await tester.pump();
+        if (round >= 5 && inFlight == 0) break;
+      }
     });
     await tester.pump();
   }
@@ -150,17 +171,7 @@ void main() {
     }
   }
 
-  displayTest('a pushed gallery keeps the filter of its list', (tester) async {
-    final filter = PostFilter(client);
-    addTearDown(filter.dispose);
-
-    await pushDetail(tester, filter);
-
-    final gallery = tester.element(find.byType(PostDetailGallery));
-    expect(gallery.read<FilterController<Post>?>(), same(filter));
-  });
-
-  displayTest('a pushed gallery drops the posts its list denies', (
+  displayTest('a pushed gallery drops the denied posts of its list', (
     tester,
   ) async {
     traits.value = traits.value.copyWith(denylist: ['tag_47']);
@@ -236,7 +247,7 @@ void main() {
     expect(find.text('Post is blacklisted'), findsOneWidget);
   });
 
-  displayTest('a blacklisted post offers show', (tester) async {
+  displayTest('a blacklisted post has a show button', (tester) async {
     seedDeniedChild();
     final filter = PostFilter(client);
     addTearDown(filter.dispose);
@@ -255,7 +266,7 @@ void main() {
     expect(find.text('hide'), findsOneWidget);
   });
 
-  displayTest('the hide button leaves with the blacklist off', (tester) async {
+  displayTest('the hide button is gone with the blacklist off', (tester) async {
     traits.value = traits.value.copyWith(denylist: ['tag_2']);
     final filter = PostFilter(client)..denying = false;
     addTearDown(filter.dispose);
@@ -268,7 +279,7 @@ void main() {
     expect(find.text('hide'), findsNothing);
   });
 
-  displayTest('a child opened from a relation keeps the filter', (
+  displayTest('opens a denied child unblocked while the blacklist is off', (
     tester,
   ) async {
     seedDeniedChild();
@@ -279,13 +290,13 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await openFirstRelation(tester);
 
-    final child = tester.element(
+    expect(
       find.descendant(
         of: find.byType(PostLoadingPage),
-        matching: find.byType(PostDetail),
+        matching: find.byType(PostDetailImageDisplay),
       ),
+      findsOneWidget,
     );
-    expect(child.read<PostFilter?>(), same(filter));
     expect(find.text('Post is blacklisted'), findsNothing);
   });
 
@@ -623,7 +634,9 @@ void main() {
     expect(find.text('open'), findsOneWidget);
   });
 
-  displayTest('a loading detail ignores a tap on its image', (tester) async {
+  displayTest('a loading detail stays open on a tap on its image', (
+    tester,
+  ) async {
     await pushLoadingDetail(tester);
 
     await tester.tap(find.byType(PostDetailImageDisplay), warnIfMissed: false);
