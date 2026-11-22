@@ -1,4 +1,5 @@
 import 'package:e1547/client/client.dart';
+import 'package:e1547/l10n/app_localizations.dart';
 import 'package:e1547/post/post.dart';
 import 'package:e1547/query/query.dart';
 import 'package:e1547/shared/shared.dart';
@@ -77,7 +78,7 @@ class ArtistRecommendationsRow extends StatelessWidget {
         ),
       ),
     );
-    const String title = 'From the artist';
+    String title = AppLocalizations.of(context)!.fromTheArtist;
     if (loading) return PostRowSection.loading(title: title, onAll: all);
     return PostRowSection(title: title, onAll: all, children: children);
   }

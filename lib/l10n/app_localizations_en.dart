@@ -229,6 +229,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get add => 'Add';
+
+  @override
+  String get subtract => 'Subtract';
+
+  @override
   String get unblock => 'Unblock';
 
   @override
@@ -251,6 +257,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comission => 'Comission';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get fromTheArtist => 'From the artist';
 
   @override
   String get info => 'Info';
@@ -301,7 +313,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uploadSlots => 'upload slots';
 
   @override
-  String get seeAll => 'See all';
+  String get wikis => 'Wikis';
 
   @override
   String get history => 'History';
@@ -405,15 +417,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tags => 'Tags';
-
-  @override
-  String get wikis => 'Wikis';
-
-  @override
-  String get add => 'Add';
-
-  @override
-  String get subtract => 'Subtract';
 
   @override
   String get tasks => 'Tasks';
@@ -524,6 +527,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get postInfoFalse => 'image tiles only';
+
+  @override
+  String get preferredHand => 'Preferred hand';
+
+  @override
+  String get preferredHandRight => 'Right hand';
+
+  @override
+  String get preferredHandLeft => 'Left hand';
+
+  @override
+  String get swipeToClose => 'Swipe to close';
+
+  @override
+  String get swipeToCloseTrue => 'drag down to close';
+
+  @override
+  String get swipeToCloseFalse => 'buttons and back gesture';
 
   @override
   String get interactions => 'Interactions';
@@ -641,6 +662,21 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 error',
       zero: '',
     );
+    return '$_temp0';
+  }
+
+  @override
+  String get logsLevels => 'Levels';
+
+  @override
+  String logsLevelsTitle(String levels) {
+    String _temp0 = intl.Intl.selectLogic(levels, {
+      'Debug': 'Debug',
+      'Info': 'Info',
+      'Warn': 'Warn',
+      'Error': 'Error',
+      'other': '',
+    });
     return '$_temp0';
   }
 
@@ -836,4 +872,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get flagPostsError => 'You must be logged in to flag posts!';
+
+  @override
+  String category(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'General': 'General',
+      'Artist': 'Artist',
+      'Copyright': 'Copyright',
+      'Character': 'Character',
+      'Species': 'Species',
+      'Meta': 'Meta',
+      'other': 'err0r',
+    });
+    return '$_temp0';
+  }
 }

@@ -152,6 +152,7 @@
   "aboutLC": "关于",
   "comission": "委托",
   "seeAll": "查看全部",
+  "fromTheArtist": "来自艺术家",
 
   "info": "信息",
   "infoLC": "信息",
@@ -161,16 +162,16 @@
   "postsLC": "帖子",
   "editsLC": "编辑",
   "favoritesLC": "收藏",
-  "comissionLC": "评论",
+  "comissionLC": "委托",
   "forumLC": "论坛",
   "poolEdits": "帖子编辑",
   "artistEdits": "艺术家编辑",
   "wikiEdits": "维基编辑",
   "noteEdits": "文本编辑",
-  "uploadKarma": "upload karma",
-  "uploadSlots": "upload slots",
+  "uploadKarma": "上传业力",
+  "uploadSlots": "上传槽位",
 
-  "wikis": "Wikis",
+  "wikis": "维基",
 
   "history": "历史",
   "historySubtitle": "{num} 已访问",
@@ -363,6 +364,12 @@
   "postInfo": "帖子信息",
   "postInfoTrue": "信息在瓷贴上",
   "postInfoFalse": "仅图像",
+  "preferredHand": "惯用手",
+  "preferredHandRight": "右手",
+  "preferredHandLeft": "左手",
+  "swipeToClose": "滑动关闭",
+  "swipeToCloseTrue": "下滑关闭",
+  "swipeToCloseFalse": "按钮和返回手势",
 
   "interactions": "交互",
   "downloadLocation": "下载路径",
@@ -416,6 +423,16 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "logsLevels": "等级",
+  "logsLevelsTitle": "{levels, select, Debug{调试} Info{详细} Warn{警告} Error{错误} other{}}",
+  "@logsLevelsTitle": {
+    "description": "lib/post/widget/detail/widget/tags.dart - Category Tags",
+    "placeholders": {
+      "levels": {
+        "type": "String"
       }
     }
   },
@@ -502,5 +519,15 @@
   "reportPostsError": "你需要登录才能举报帖子！",
   "reportRepliesError": "你需要登录才能举报回复！",
   "flag": "标记",
-  "flagPostsError": "你需要登录才能标记帖子！"
+  "flagPostsError": "你需要登录才能标记帖子！",
+
+  "category": "{category, select, General{常规} Artist{艺术家} Copyright{版权} Character{角色} Species{物种} Meta{元标签} other{err0r}}",
+  "@category": {
+    "description": "lib/post/widget/detail/widget/tags.dart - Category Tags",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  }
 }

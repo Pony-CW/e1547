@@ -1,3 +1,4 @@
+import 'package:e1547/l10n/app_localizations.dart';
 import 'package:e1547/settings/settings.dart';
 import 'package:e1547/shared/shared.dart';
 import 'package:flutter/material.dart';
@@ -6,10 +7,13 @@ enum Handedness {
   left,
   right;
 
-  String get title => switch (this) {
-    Handedness.right => 'Right hand',
-    Handedness.left => 'Left hand',
-  };
+  String title(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return switch (this) {
+      Handedness.right => l10n.preferredHandRight,
+      Handedness.left => l10n.preferredHandLeft,
+    };
+  }
 
   HorizontalDirection get side => switch (this) {
     Handedness.right => HorizontalDirection.right,
@@ -55,8 +59,8 @@ class HandednessSettingsTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      title: const Text('Preferred hand'),
-      subtitle: Text(state.title),
+      title: Text(AppLocalizations.of(context)!.preferredHand),
+      subtitle: Text(state.title(context)),
       leading: const Icon(Icons.front_hand),
       onTap: () => showDialog(
         context: context,
@@ -76,7 +80,7 @@ class HandednessDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SimpleDialog(
-      title: const Text('Preferred hand'),
+      title: Text(AppLocalizations.of(context)!.preferredHand),
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
@@ -154,7 +158,7 @@ class HandednessOption extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          value.title,
+          value.title(context),
           style: selected
               ? theme.textTheme.bodyMedium?.copyWith(color: accent)
               : theme.textTheme.bodyMedium,

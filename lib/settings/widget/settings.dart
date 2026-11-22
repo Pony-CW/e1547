@@ -244,7 +244,9 @@ class SettingsPage extends StatelessWidget {
                 builder: (context, value, child) => SwitchListTile(
                   title: Text(AppLocalizations.of(context)!.postInfo),
                   subtitle: Text(
-                    value ? 'info on post tiles' : 'image tiles only',
+                    value
+                        ? AppLocalizations.of(context)!.postInfoTrue
+                        : AppLocalizations.of(context)!.postInfoFalse,
                   ),
                   secondary: const Icon(Icons.subtitles),
                   value: value,
@@ -300,9 +302,11 @@ class SettingsPage extends StatelessWidget {
               ValueListenableBuilder<bool>(
                 valueListenable: settings.swipeToClose,
                 builder: (context, value, child) => SwitchListTile(
-                  title: const Text('Swipe to close'),
+                  title: Text(AppLocalizations.of(context)!.swipeToClose),
                   subtitle: Text(
-                    value ? 'drag down to close' : 'buttons and back gesture',
+                    value
+                        ? AppLocalizations.of(context)!.swipeToCloseTrue
+                        : AppLocalizations.of(context)!.swipeToCloseFalse,
                   ),
                   secondary: const Icon(Icons.swipe_down),
                   value: value,

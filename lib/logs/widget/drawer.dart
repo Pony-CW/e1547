@@ -1,3 +1,4 @@
+import 'package:e1547/l10n/app_localizations.dart';
 import 'package:e1547/logs/logs.dart';
 import 'package:e1547/shared/shared.dart';
 import 'package:flutter/material.dart';
@@ -35,13 +36,13 @@ class LogsDrawer extends StatelessWidget {
     final LogLevel? recording = this.recording;
     final ValueSetter<bool>? onVerbose = this.onVerbose;
     return ContextDrawer(
-      title: const Text('Logs'),
+      title: Text(AppLocalizations.of(context)!.logs),
       children: [
-        const Padding(
-          padding: EdgeInsets.only(left: 12),
+        Padding(
+          padding: const EdgeInsets.only(left: 12),
           child: SectionHeader(
             indent: SectionHeader.listTileIndent,
-            title: 'Levels',
+            title: AppLocalizations.of(context)!.logsLevels,
           ),
         ),
         for (final LogLevel level in LogLevel.values)
@@ -50,7 +51,11 @@ class LogsDrawer extends StatelessWidget {
               padding: const EdgeInsets.only(left: 16),
               child: CheckboxListTile(
                 secondary: Icon(level.icon),
-                title: Text(level.name.pascalCase),
+                title: Text(
+                  AppLocalizations.of(
+                    context,
+                  )!.logsLevelsTitle(level.name.pascalCase),
+                ),
                 value: levels.contains(level),
                 onChanged: (value) {
                   if (value == null) return;

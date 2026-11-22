@@ -227,6 +227,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get add => '添加';
+
+  @override
+  String get subtract => 'Subtract';
+
+  @override
   String get unblock => '取消屏蔽';
 
   @override
@@ -249,6 +255,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get comission => '委托';
+
+  @override
+  String get seeAll => '查看全部';
+
+  @override
+  String get fromTheArtist => '来自艺术家';
 
   @override
   String get info => '信息';
@@ -275,31 +287,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get favoritesLC => '收藏';
 
   @override
-  String get comissionLC => '评论';
+  String get comissionLC => '委托';
 
   @override
   String get forumLC => '论坛';
 
   @override
-  String get poolEdits => 'pool edits';
+  String get poolEdits => '帖子编辑';
 
   @override
-  String get artistEdits => 'artist edits';
+  String get artistEdits => '艺术家编辑';
 
   @override
-  String get wikiEdits => 'wiki edits';
+  String get wikiEdits => '维基编辑';
 
   @override
-  String get noteEdits => 'note edits';
+  String get noteEdits => '文本编辑';
 
   @override
-  String get uploadKarma => 'upload karma';
+  String get uploadKarma => '上传业力';
 
   @override
-  String get uploadSlots => 'upload slots';
+  String get uploadSlots => '上传槽位';
 
   @override
-  String get seeAll => 'See all';
+  String get wikis => '维基';
 
   @override
   String get history => '历史';
@@ -402,15 +414,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tags => '标签';
-
-  @override
-  String get wikis => '维基';
-
-  @override
-  String get add => '添加';
-
-  @override
-  String get subtract => 'Subtract';
 
   @override
   String get tasks => '任务';
@@ -521,6 +524,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get postInfoFalse => '仅图像';
+
+  @override
+  String get preferredHand => '惯用手';
+
+  @override
+  String get preferredHandRight => '右手';
+
+  @override
+  String get preferredHandLeft => '左手';
+
+  @override
+  String get swipeToClose => '滑动关闭';
+
+  @override
+  String get swipeToCloseTrue => '下滑关闭';
+
+  @override
+  String get swipeToCloseFalse => '按钮和返回手势';
 
   @override
   String get interactions => '交互';
@@ -638,6 +659,21 @@ class AppLocalizationsZh extends AppLocalizations {
       one: '1 错误',
       zero: '',
     );
+    return '$_temp0';
+  }
+
+  @override
+  String get logsLevels => '等级';
+
+  @override
+  String logsLevelsTitle(String levels) {
+    String _temp0 = intl.Intl.selectLogic(levels, {
+      'Debug': '调试',
+      'Info': '详细',
+      'Warn': '警告',
+      'Error': '错误',
+      'other': '',
+    });
     return '$_temp0';
   }
 
@@ -830,6 +866,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get flagPostsError => '你需要登录才能标记帖子！';
+
+  @override
+  String category(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'General': '常规',
+      'Artist': '艺术家',
+      'Copyright': '版权',
+      'Character': '角色',
+      'Species': '物种',
+      'Meta': '元标签',
+      'other': 'err0r',
+    });
+    return '$_temp0';
+  }
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -1055,6 +1105,12 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   }
 
   @override
+  String get add => '添加';
+
+  @override
+  String get subtract => 'Subtract';
+
+  @override
   String get unblock => '取消屏蔽';
 
   @override
@@ -1077,6 +1133,12 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get comission => '委托';
+
+  @override
+  String get seeAll => '查看全部';
+
+  @override
+  String get fromTheArtist => '来自艺术家';
 
   @override
   String get info => '信息';
@@ -1103,10 +1165,31 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get favoritesLC => '收藏';
 
   @override
-  String get comissionLC => '评论';
+  String get comissionLC => '委托';
 
   @override
   String get forumLC => '论坛';
+
+  @override
+  String get poolEdits => '帖子编辑';
+
+  @override
+  String get artistEdits => '艺术家编辑';
+
+  @override
+  String get wikiEdits => '维基编辑';
+
+  @override
+  String get noteEdits => '文本编辑';
+
+  @override
+  String get uploadKarma => '上传业力';
+
+  @override
+  String get uploadSlots => '上传槽位';
+
+  @override
+  String get wikis => '维基';
 
   @override
   String get history => '历史';
@@ -1209,15 +1292,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get tags => '标签';
-
-  @override
-  String get wikis => '维基';
-
-  @override
-  String get add => '添加';
-
-  @override
-  String get subtract => 'Subtract';
 
   @override
   String get tasks => '任务';
@@ -1328,6 +1402,24 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get postInfoFalse => '仅图像';
+
+  @override
+  String get preferredHand => '惯用手';
+
+  @override
+  String get preferredHandRight => '右手';
+
+  @override
+  String get preferredHandLeft => '左手';
+
+  @override
+  String get swipeToClose => '滑动关闭';
+
+  @override
+  String get swipeToCloseTrue => '下滑关闭';
+
+  @override
+  String get swipeToCloseFalse => '按钮和返回手势';
 
   @override
   String get interactions => '交互';
@@ -1445,6 +1537,21 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
       one: '1 错误',
       zero: '',
     );
+    return '$_temp0';
+  }
+
+  @override
+  String get logsLevels => '等级';
+
+  @override
+  String logsLevelsTitle(String levels) {
+    String _temp0 = intl.Intl.selectLogic(levels, {
+      'Debug': '调试',
+      'Info': '详细',
+      'Warn': '警告',
+      'Error': '错误',
+      'other': '',
+    });
     return '$_temp0';
   }
 
@@ -1637,4 +1744,18 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get flagPostsError => '你需要登录才能标记帖子！';
+
+  @override
+  String category(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'General': '常规',
+      'Artist': '艺术家',
+      'Copyright': '版权',
+      'Character': '角色',
+      'Species': '物种',
+      'Meta': '元标签',
+      'other': 'err0r',
+    });
+    return '$_temp0';
+  }
 }

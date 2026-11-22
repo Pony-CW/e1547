@@ -507,6 +507,18 @@ abstract class AppLocalizations {
   /// **'User {name}'**
   String userName(String name);
 
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @subtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtract'**
+  String get subtract;
+
   /// No description provided for @unblock.
   ///
   /// In en, this message translates to:
@@ -554,6 +566,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Comission'**
   String get comission;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @fromTheArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'From the artist'**
+  String get fromTheArtist;
 
   /// No description provided for @info.
   ///
@@ -651,11 +675,11 @@ abstract class AppLocalizations {
   /// **'upload slots'**
   String get uploadSlots;
 
-  /// No description provided for @seeAll.
+  /// No description provided for @wikis.
   ///
   /// In en, this message translates to:
-  /// **'See all'**
-  String get seeAll;
+  /// **'Wikis'**
+  String get wikis;
 
   /// No description provided for @history.
   ///
@@ -825,24 +849,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tags'**
   String get tags;
-
-  /// No description provided for @wikis.
-  ///
-  /// In en, this message translates to:
-  /// **'Wikis'**
-  String get wikis;
-
-  /// No description provided for @add.
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get add;
-
-  /// No description provided for @subtract.
-  ///
-  /// In en, this message translates to:
-  /// **'Subtract'**
-  String get subtract;
 
   /// No description provided for @tasks.
   ///
@@ -1029,6 +1035,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'image tiles only'**
   String get postInfoFalse;
+
+  /// No description provided for @preferredHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred hand'**
+  String get preferredHand;
+
+  /// No description provided for @preferredHandRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right hand'**
+  String get preferredHandRight;
+
+  /// No description provided for @preferredHandLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left hand'**
+  String get preferredHandLeft;
+
+  /// No description provided for @swipeToClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to close'**
+  String get swipeToClose;
+
+  /// No description provided for @swipeToCloseTrue.
+  ///
+  /// In en, this message translates to:
+  /// **'drag down to close'**
+  String get swipeToCloseTrue;
+
+  /// No description provided for @swipeToCloseFalse.
+  ///
+  /// In en, this message translates to:
+  /// **'buttons and back gesture'**
+  String get swipeToCloseFalse;
 
   /// No description provided for @interactions.
   ///
@@ -1245,6 +1287,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0 {} =1 {1 error} other {{count} errors}}'**
   String logErrorsTitle(int count);
+
+  /// No description provided for @logsLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels'**
+  String get logsLevels;
+
+  /// lib/post/widget/detail/widget/tags.dart - Category Tags
+  ///
+  /// In en, this message translates to:
+  /// **'{levels, select, Debug{Debug} Info{Info} Warn{Warn} Error{Error} other{}}'**
+  String logsLevelsTitle(String levels);
 
   /// No description provided for @database.
   ///
@@ -1617,6 +1671,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You must be logged in to flag posts!'**
   String get flagPostsError;
+
+  /// lib/post/widget/detail/widget/tags.dart - Category Tags
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, General{General} Artist{Artist} Copyright{Copyright} Character{Character} Species{Species} Meta{Meta} other{err0r}}'**
+  String category(String category);
 }
 
 class _AppLocalizationsDelegate

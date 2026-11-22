@@ -152,6 +152,7 @@
   "aboutLC": "about",
   "comission": "Comission",
   "seeAll": "See all",
+  "fromTheArtist": "From the artist",
 
   "info": "Info",
   "infoLC": "info",
@@ -363,6 +364,12 @@
   "postInfo": "Post info",
   "postInfoTrue": "info on post tiles",
   "postInfoFalse": "image tiles only",
+  "preferredHand": "Preferred hand",
+  "preferredHandRight": "Right hand",
+  "preferredHandLeft": "Left hand",
+  "swipeToClose": "Swipe to close",
+  "swipeToCloseTrue": "drag down to close",
+  "swipeToCloseFalse": "buttons and back gesture",
 
   "interactions": "Interactions",
   "downloadLocation": "Download location",
@@ -416,6 +423,16 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "logsLevels": "Levels",
+  "logsLevelsTitle": "{levels, select, Debug{Debug} Info{Info} Warn{Warn} Error{Error} other{}}",
+  "@logsLevelsTitle": {
+    "description": "lib/post/widget/detail/widget/tags.dart - Category Tags",
+    "placeholders": {
+      "levels": {
+        "type": "String"
       }
     }
   },
@@ -502,5 +519,15 @@
   "reportPostsError": "You must be logged in to report posts!",
   "reportRepliesError": "You must be logged in to report replies!",
   "flag": "Flag",
-  "flagPostsError": "You must be logged in to flag posts!"
+  "flagPostsError": "You must be logged in to flag posts!",
+
+  "category": "{category, select, General{General} Artist{Artist} Copyright{Copyright} Character{Character} Species{Species} Meta{Meta} other{err0r}}",
+  "@category": {
+    "description": "lib/post/widget/detail/widget/tags.dart - Category Tags",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  }
 }
